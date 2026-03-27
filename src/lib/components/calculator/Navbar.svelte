@@ -1,15 +1,12 @@
 <script lang="ts">
+  import { page } from "$app/stores";
   import { Button } from "$lib/components/ui/button";
   import { Input } from "$lib/components/ui/input";
   import { Search, Wallet, Settings, ChevronDown } from "@lucide/svelte";
 
   const navLinks = [
-    { label: "Swap", active: false },
-    { label: "Terminal", active: false },
-    { label: "Futures", active: true },
-    { label: "Lend", active: false },
-    { label: "Portfolio", active: false },
-    { label: "More", active: false },
+    { label: "Futures", href: "/" },
+    { label: "Position Size", href: "/position-size" },
   ];
 </script>
 
@@ -29,9 +26,10 @@
       <div class="hidden md:flex items-center gap-0.5">
         {#each navLinks as link}
           <Button
+            href={link.href}
             variant="ghost"
             size="sm"
-            class="text-sm font-medium px-3 {link.active
+            class="text-sm font-medium px-3 {$page.url.pathname === link.href
               ? 'text-foreground'
               : 'text-muted-foreground hover:text-foreground'} transition-colors"
           >

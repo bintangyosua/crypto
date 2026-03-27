@@ -84,7 +84,15 @@ export function calculate(inputs: CalculatorInputs): CalculatorResults {
     }
   }
 
-  return { profit, roi, positionSize, risk, reward, rewardRatio, liquidationPrice };
+  return {
+    profit,
+    roi,
+    positionSize,
+    risk,
+    reward,
+    rewardRatio,
+    liquidationPrice,
+  };
 }
 
 // ── Formatters ─────────────────────────────────────────
