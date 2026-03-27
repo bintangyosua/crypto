@@ -18,7 +18,7 @@
   let takeProfitStr = $state("");
   let stopLossStr = $state("");
   let marginStr = $state("100");
-  let leverage = $state([10]);
+  let leverage = $state([25]);
 
   // ── Parsed values ──────────────────────────────────
   let margin = $derived(parseFloat(marginStr));
