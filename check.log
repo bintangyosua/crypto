@@ -1,0 +1,19 @@
+Loading svelte-check in workspace: d:\explores\web\crypto
+Getting Svelte diagnostics...
+
+d:\explores\web\crypto\[32msrc\routes\+page.svelte[39m:145:19
+[31mError[39m: Type '{ value: number[]; max: number; min: number; step: number; class: string; }' is not assignable to type 'WithoutChildrenOrChild<SliderRootProps> | undefined'.
+  Property 'type' is missing in type '{ value: number[]; max: number; min: number; step: number; class: string; }' but required in type 'Omit<Omit<Omit<SliderMultiRootPropsWithoutHTML, "child" | "children"> & { child?: Snippet<[SliderRootSnippetProps & { ...; }]> | undefined; children?: Snippet<...> | undefined; style?: any; ref?: HTMLElement | ... 1 more ... | undefined; } & Without<...>, "child">, "children">'. (ts)
+[36m            </div>
+            <Slide[35m[36mr bind:value={leverage} max={125} min={1} step={1} class="py-4" />
+          </div>[39m
+
+d:\explores\web\crypto\[32msrc\routes\+page.svelte[39m:151:47
+[31mError[39m: Property 'errors' does not exist on type 'ZodError<{ margin: number; leverage: number; entryPrice: number; takeProfit: number; stopLoss?: number | undefined; }>'. (ts)
+[36m              <ul class="list-disc pl-4 space-y-1">
+                {#each validationResult.error.[35merrors[36m as err}
+                   <li>{err.message}</li>[39m
+
+====================================
+[31msvelte-check found 2 errors and 0 warnings in 1 file
+[39m
