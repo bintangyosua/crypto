@@ -1,7 +1,7 @@
 <script lang="ts">
 	import './layout.css';
 	import favicon from '$lib/assets/favicon.svg';
-	import { Navbar, TickerBar } from '$lib/components/calculator';
+	import { Navbar, TickerBar, CursorParticles } from '$lib/components/calculator';
 
 	let { children } = $props();
 </script>
@@ -22,6 +22,9 @@
 	<div class="grid-container">
 		<div class="bg-grid"></div>
 	</div>
+
+	<!-- Interactive Elements -->
+	<CursorParticles />
 
 	<!-- Global Navigation -->
 	<div class="relative z-50">
