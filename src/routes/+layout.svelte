@@ -72,7 +72,7 @@
 		background: var(--profit); /* Greenish */
 		top: -15vw;
 		right: -10vw;
-		animation: float1 25s infinite ease-in-out;
+		animation: float1 12s infinite ease-in-out;
 		opacity: 0.15;
 	}
 
@@ -82,7 +82,7 @@
 		background: oklch(0.5 0.25 260); /* Deep Blue/Purple */
 		bottom: -10vw;
 		left: -10vw;
-		animation: float2 30s infinite ease-in-out reverse;
+		animation: float2 15s infinite ease-in-out reverse;
 		opacity: 0.2;
 	}
 
@@ -92,7 +92,7 @@
 		background: oklch(0.65 0.25 40); /* Crypto Orange */
 		top: 35%;
 		left: 15%;
-		animation: float1 22s infinite ease-in-out 4s;
+		animation: float1 10s infinite ease-in-out 2s;
 		opacity: 0.12;
 	}
 
@@ -102,20 +102,20 @@
 		background: oklch(0.55 0.28 320); /* Magenta/Pink */
 		bottom: 25%;
 		right: 15%;
-		animation: float2 28s infinite ease-in-out 7s;
+		animation: float2 14s infinite ease-in-out 4s;
 		opacity: 0.15;
 	}
 
 	@keyframes float1 {
-		0%, 100% { transform: translate(0, 0) scale(1); }
-		33% { transform: translate(6%, -8%) scale(1.1); }
-		66% { transform: translate(-4%, 5%) scale(0.95); }
+		0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); filter: blur(90px) hue-rotate(0deg); opacity: 0.15;}
+		33% { transform: translate(15%, -15%) scale(1.15) rotate(10deg); filter: blur(100px) hue-rotate(20deg); opacity: 0.2; }
+		66% { transform: translate(-10%, 15%) scale(0.9) rotate(-5deg); filter: blur(80px) hue-rotate(-10deg); opacity: 0.12; }
 	}
 
 	@keyframes float2 {
-		0%, 100% { transform: translate(0, 0) scale(1); }
-		33% { transform: translate(-5%, 6%) scale(1.08); }
-		66% { transform: translate(5%, -5%) scale(0.9); }
+		0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); filter: blur(90px) hue-rotate(0deg); opacity: 0.2; }
+		33% { transform: translate(-15%, 15%) scale(1.2) rotate(-15deg); filter: blur(110px) hue-rotate(-20deg); opacity: 0.25; }
+		66% { transform: translate(15%, -15%) scale(0.85) rotate(10deg); filter: blur(75px) hue-rotate(15deg); opacity: 0.15; }
 	}
 
 	.grid-container {
