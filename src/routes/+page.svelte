@@ -66,7 +66,7 @@
     <p class="text-muted-foreground">Calculate your potential profit, risk, and ROI easily.</p>
   </div>
 
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
     <!-- Input Panel -->
     <Card.Root class="lg:col-span-7 bg-surface/80 border-border backdrop-blur-sm">
       <Card.Header class="pb-4">
