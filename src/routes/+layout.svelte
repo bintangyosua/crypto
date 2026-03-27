@@ -9,10 +9,19 @@
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
 <div class="app-shell">
-	<!-- Background layers (SSR-safe, pure CSS) -->
-	<div class="bg-layer bg-grid"></div>
-	<div class="bg-layer bg-glow-1"></div>
-	<div class="bg-layer bg-glow-2"></div>
+	<!-- Dynamic Background layers -->
+	<div class="bg-noise"></div>
+	
+	<!-- Animated Floating Orbs -->
+	<div class="orb orb-1"></div>
+	<div class="orb orb-2"></div>
+	<div class="orb orb-3"></div>
+	<div class="orb orb-4"></div>
+
+	<!-- Perspective Grid -->
+	<div class="grid-container">
+		<div class="bg-grid"></div>
+	</div>
 
 	<!-- Global Navigation -->
 	<div class="relative z-50">
@@ -33,34 +42,107 @@
 		background-color: var(--background);
 		color: var(--foreground);
 		overflow: hidden;
+		display: flex;
+		flex-direction: column;
 	}
 
-	.bg-layer {
-		position: absolute;
+	.bg-noise {
+		position: fixed;
 		inset: 0;
+		background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+		opacity: 0.04;
+		z-index: 1;
 		pointer-events: none;
 	}
 
+	.orb {
+		position: fixed;
+		border-radius: 50%;
+		filter: blur(90px);
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	.orb-1 {
+		width: 45vw;
+		height: 45vw;
+		background: var(--profit); /* Greenish */
+		top: -15vw;
+		right: -10vw;
+		animation: float1 25s infinite ease-in-out;
+		opacity: 0.15;
+	}
+
+	.orb-2 {
+		width: 40vw;
+		height: 40vw;
+		background: oklch(0.5 0.25 260); /* Deep Blue/Purple */
+		bottom: -10vw;
+		left: -10vw;
+		animation: float2 30s infinite ease-in-out reverse;
+		opacity: 0.2;
+	}
+
+	.orb-3 {
+		width: 30vw;
+		height: 30vw;
+		background: oklch(0.65 0.25 40); /* Crypto Orange */
+		top: 35%;
+		left: 15%;
+		animation: float1 22s infinite ease-in-out 4s;
+		opacity: 0.12;
+	}
+
+	.orb-4 {
+		width: 25vw;
+		height: 25vw;
+		background: oklch(0.55 0.28 320); /* Magenta/Pink */
+		bottom: 25%;
+		right: 15%;
+		animation: float2 28s infinite ease-in-out 7s;
+		opacity: 0.15;
+	}
+
+	@keyframes float1 {
+		0%, 100% { transform: translate(0, 0) scale(1); }
+		33% { transform: translate(6%, -8%) scale(1.1); }
+		66% { transform: translate(-4%, 5%) scale(0.95); }
+	}
+
+	@keyframes float2 {
+		0%, 100% { transform: translate(0, 0) scale(1); }
+		33% { transform: translate(-5%, 6%) scale(1.08); }
+		66% { transform: translate(5%, -5%) scale(0.9); }
+	}
+
+	.grid-container {
+		position: fixed;
+		inset: 0;
+		z-index: 0;
+		perspective: 1000px;
+		pointer-events: none;
+		overflow: hidden;
+	}
+
 	.bg-grid {
-		background-image: radial-gradient(circle, oklch(1 0 0 / 4%) 1px, transparent 1px);
-		background-size: 28px 28px;
+		position: absolute;
+		width: 200vw;
+		height: 200vh;
+		top: -50vh;
+		left: -50vw;
+		background-image: 
+			linear-gradient(to right, oklch(1 0 0 / 6%) 1px, transparent 1px),
+			linear-gradient(to bottom, oklch(1 0 0 / 6%) 1px, transparent 1px);
+		background-size: 50px 50px;
+		transform: rotateX(60deg) translateZ(-200px);
+		transform-origin: center center;
+		animation: grid-pan 30s linear infinite;
+		mask-image: linear-gradient(to top, transparent 10%, black 60%, transparent 90%);
+		-webkit-mask-image: linear-gradient(to top, transparent 10%, black 60%, transparent 90%);
 	}
 
-	.bg-glow-1 {
-		background: radial-gradient(
-			ellipse 600px 500px at 80% 10%,
-			var(--profit-muted),
-			transparent 70%
-		);
-		opacity: 0.6;
-	}
-
-	.bg-glow-2 {
-		background: radial-gradient(
-			ellipse 500px 400px at 15% 85%,
-			oklch(0.5 0.15 260 / 10%),
-			transparent 70%
-		);
-		opacity: 0.7;
+	@keyframes grid-pan {
+		0% { transform: rotateX(60deg) translateZ(-200px) translateY(0); }
+		100% { transform: rotateX(60deg) translateZ(-200px) translateY(50px); }
 	}
 </style>
