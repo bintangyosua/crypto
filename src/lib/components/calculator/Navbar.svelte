@@ -7,6 +7,7 @@
   const navLinks = [
     { label: "Futures", href: "/" },
     { label: "Position Size", href: "/position-size" },
+    { label: "Simulasi Trading", href: "/trading-simulation" },
   ];
 </script>
 
