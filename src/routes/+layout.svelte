@@ -1,7 +1,7 @@
 <script lang="ts">
 	import './layout.css';
 	import favicon from '$lib/assets/favicon.svg';
-	import { Navbar, TickerBar, CursorParticles } from '$lib/components/calculator';
+	import { Navbar, TickerBar, CursorParticles, ParticleNetwork } from '$lib/components/calculator';
 
 	let { children } = $props();
 </script>
@@ -11,17 +11,15 @@
 <div class="app-shell">
 	<!-- Dynamic Background layers -->
 	<div class="bg-noise"></div>
-	
-	<!-- Animated Floating Orbs -->
-	<div class="orb orb-1"></div>
-	<div class="orb orb-2"></div>
-	<div class="orb orb-3"></div>
-	<div class="orb orb-4"></div>
 
 	<!-- Perspective Grid -->
 	<div class="grid-container">
 		<div class="bg-grid"></div>
 	</div>
+
+
+	<!-- Particle Network Background -->
+	<ParticleNetwork />
 
 	<!-- Interactive Elements -->
 	<CursorParticles />
@@ -56,66 +54,6 @@
 		opacity: 0.04;
 		z-index: 1;
 		pointer-events: none;
-	}
-
-	.orb {
-		position: fixed;
-		border-radius: 50%;
-		filter: blur(90px);
-		z-index: 0;
-		pointer-events: none;
-	}
-
-	.orb-1 {
-		width: 45vw;
-		height: 45vw;
-		background: var(--profit); /* Greenish */
-		top: -15vw;
-		right: -10vw;
-		animation: float1 12s infinite ease-in-out;
-		opacity: 0.15;
-	}
-
-	.orb-2 {
-		width: 40vw;
-		height: 40vw;
-		background: oklch(0.5 0.25 260); /* Deep Blue/Purple */
-		bottom: -10vw;
-		left: -10vw;
-		animation: float2 15s infinite ease-in-out reverse;
-		opacity: 0.2;
-	}
-
-	.orb-3 {
-		width: 30vw;
-		height: 30vw;
-		background: oklch(0.65 0.25 40); /* Crypto Orange */
-		top: 35%;
-		left: 15%;
-		animation: float1 10s infinite ease-in-out 2s;
-		opacity: 0.12;
-	}
-
-	.orb-4 {
-		width: 25vw;
-		height: 25vw;
-		background: oklch(0.55 0.28 320); /* Magenta/Pink */
-		bottom: 25%;
-		right: 15%;
-		animation: float2 14s infinite ease-in-out 4s;
-		opacity: 0.15;
-	}
-
-	@keyframes float1 {
-		0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); filter: blur(90px) hue-rotate(0deg); opacity: 0.15;}
-		33% { transform: translate(15%, -15%) scale(1.15) rotate(10deg); filter: blur(100px) hue-rotate(20deg); opacity: 0.2; }
-		66% { transform: translate(-10%, 15%) scale(0.9) rotate(-5deg); filter: blur(80px) hue-rotate(-10deg); opacity: 0.12; }
-	}
-
-	@keyframes float2 {
-		0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); filter: blur(90px) hue-rotate(0deg); opacity: 0.2; }
-		33% { transform: translate(-15%, 15%) scale(1.2) rotate(-15deg); filter: blur(110px) hue-rotate(-20deg); opacity: 0.25; }
-		66% { transform: translate(15%, -15%) scale(0.85) rotate(10deg); filter: blur(75px) hue-rotate(15deg); opacity: 0.15; }
 	}
 
 	.grid-container {

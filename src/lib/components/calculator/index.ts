@@ -8,3 +8,4 @@ export { default as PositionResultsPanel } from "./PositionResultsPanel.svelte";
 export { default as TickerBar } from "./TickerBar.svelte";
 export { default as CursorParticles } from "./CursorParticles.svelte";
 export { default as EquityChart } from "./EquityChart.svelte";
+export { default as ParticleNetwork } from "./ParticleNetwork.svelte";
